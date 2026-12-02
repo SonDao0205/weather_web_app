@@ -1,0 +1,27 @@
+Kiểm thử offline với dữ liệu mô phỏng
+
+Route Handler và component React được chạy trực tiếp. Các phép kiểm thử
+mô phỏng phản hồi Visual Crossing, DOM và quyền định vị của trình duyệt.
+Kết quả không xác nhận kết nối API thật, DevTools Network hay bố cục trên trình duyệt.
+
+Route Handler
+PASS  Keyless Visual Crossing URL and metric current weather with 24 past and 24 future hourly records
+PASS  Coordinates get a readable location label and the optional key goes only to the provider
+PASS  Missing or invalid locations and coordinates rejected before the provider is called
+PASS  Provider location miss and a timeline without records mapped to the empty state
+PASS  Upstream authentication, throttling, server and connection failures mapped to recoverable client errors
+
+Giao diện React
+PASS  Initial geolocation, same-origin coordinate request, loading state rendered while pending, and current metric conditions in local time
+PASS  Both window controls display their 24 hours in chronological order
+PASS  Refresh keeps the selected period, prevents repeat clicks while pending, and replaces the metrics
+PASS  Empty and invalid searches show inline errors with no request; valid accented text submits trimmed
+PASS  New search aborts the old request and renders the distinct empty state for the new target
+PASS  Connection and upstream errors are distinct from empty; retry uses the same location and recovers
+PASS  Explicit geolocation denial prompts the user to search without silently switching locations
+PASS  Initial geolocation denial automatically loads London, UK
+PASS  A manual search takes priority over pending initial geolocation
+PASS  Unmount aborts a pending network request
+
+Gói JavaScript của trình duyệt
+PASS  Inspected 10 client JavaScript files for the app route, upstream hostname, and server key variable. The files reference only the app weather route.
